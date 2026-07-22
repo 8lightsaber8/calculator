@@ -9,8 +9,7 @@ body {
   font-family: Arial, sans-serif;
   color: #f7f9fc;
   background:
-    radial-gradient(circle at top left, #59c3c3 0, transparent 34%),
-    linear-gradient(135deg, #243949, #141e30);
+    radial-gradient(circle at top left, #59c3c3 0, transparent 34%), linear-gradient(135deg, #243949, #141e30);
 }
 
 .page {
@@ -76,7 +75,10 @@ body {
   color: #edf4fb;
   background: #223249;
   cursor: pointer;
-  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .key:hover {
