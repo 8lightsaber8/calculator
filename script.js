@@ -8,7 +8,26 @@ const KeyDelete = document.querySelector('.delete-btn');
 let currentNumber = '';
 let previousNumber = '';
 let operator = null;
-let isResultShown = false;
+
+const keyboardMap = {
+  0: document.querySelector('[data-value="0"]'),
+  1: document.querySelector('[data-value="1"]'),
+  2: document.querySelector('[data-value="2"]'),
+  3: document.querySelector('[data-value="3"]'),
+  4: document.querySelector('[data-value="4"]'),
+  5: document.querySelector('[data-value="5"]'),
+  6: document.querySelector('[data-value="6"]'),
+  7: document.querySelector('[data-value="7"]'),
+  8: document.querySelector('[data-value="8"]'),
+  9: document.querySelector('[data-value="9"]'),
+  '.': document.querySelector('[data-value="."]'),
+
+  '+': document.querySelector(`[data-action="+"]`),
+  '-': document.querySelector(`[data-action="-"]`),
+  '/': document.querySelector(`[data-action="/"]`),
+  '*': document.querySelector(`[data-action="x"]`),
+  '%': document.querySelector(`[data-action="%"]`),
+};
 
 // Functions
 function updateDisplay(result = undefined) {
@@ -35,17 +54,23 @@ function addNumber(num) {
     alert('You can use only one "." in every number');
     return;
   }
+
   currentNumber += num;
   updateDisplay();
 }
 
 function chooseOperator(operatorValue) {
+  if (currentNumber === '') return;
   if (previousNumber && currentNumber) {
     calculate();
     operator = operatorValue;
+    updateDisplay();
+    return;
   }
+
   operator = operatorValue;
   updateDisplay();
+
   if (previousNumber) currentNumber = '';
   else {
     previousNumber = currentNumber;
@@ -58,6 +83,7 @@ function calculate() {
     alert('Enter all numbers');
     return false;
   }
+
   let result;
   switch (operator) {
     case '+':
@@ -80,6 +106,7 @@ function calculate() {
       }
       result = +previousNumber / +currentNumber;
       break;
+
     case '%':
       result = +previousNumber % +currentNumber;
       break;
@@ -95,15 +122,41 @@ function prepareNextCalculation(result) {
   operator = null;
 }
 
-function handleClick(event) {
-  let button = event.target;
-  if (!button.dataset.value && !button.dataset.action && !button.dataset.equals) return;
+function processButton(button) {
   if (button.dataset.value !== undefined) {
     addNumber(button.dataset.value);
   } else if (button.dataset.action !== undefined) {
     chooseOperator(button.dataset.action);
   } else {
     calculate();
+  }
+}
+
+function handleClick(event) {
+  const button = event.target;
+  if (!button.dataset.value && !button.dataset.action && !button.dataset.equals) return;
+  processButton(button);
+}
+
+function handleKeyDown(event) {
+  const key = event.key;
+  if ('.0123456789'.includes(key)) {
+    let pressedBtn = keyboardMap[key];
+    processButton(pressedBtn);
+    return;
+  } else if ('-+%*/'.includes(key)) {
+    let pressedBtn = keyboardMap[key];
+    processButton(pressedBtn);
+    return;
+  } else if (key === 'Backspace') {
+    deleteLastElem();
+    return;
+  } else if (key === 'Enter') {
+    calculate();
+    return;
+  } else if (key === 'Escape') {
+    clearAll();
+    return;
   }
 }
 
@@ -128,6 +181,7 @@ function deleteLastElem() {
 }
 
 //Events
+document.addEventListener('keydown', handleKeyDown);
 calculator.addEventListener('click', handleClick);
 keyClear.addEventListener('click', clearAll);
 KeyDelete.addEventListener('click', deleteLastElem);
