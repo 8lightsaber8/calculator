@@ -4,6 +4,11 @@ A modern responsive calculator built with **HTML, CSS, and JavaScript**.
 
 The application supports basic arithmetic operations, keyboard input, and dynamic interface updates.
 
+## Live Demo
+
+GitHub Pages:
+https://8lightsaber8.github.io/calculator/
+
 ## Features
 
 - Basic arithmetic operations:
