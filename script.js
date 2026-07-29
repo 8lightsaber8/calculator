@@ -30,7 +30,7 @@ const keyboardMap = {
 };
 
 // Functions
-function updateDisplay(result = undefined) {
+function updateDisplay(result = null) {
   let text = previousNumber;
 
   if (operator !== null) {
@@ -42,7 +42,7 @@ function updateDisplay(result = undefined) {
   if (text === '') {
     text = '0';
   }
-  if (result !== undefined) {
+  if (result !== null) {
     text += ` = ${result.toString()}`;
   }
 
@@ -60,7 +60,11 @@ function addNumber(num) {
 }
 
 function chooseOperator(operatorValue) {
-  if (currentNumber === '') return;
+  if (previousNumber && currentNumber === '') {
+    operator = operatorValue;
+    updateDisplay();
+    return;
+  }
   if (previousNumber && currentNumber) {
     calculate();
     operator = operatorValue;
@@ -79,9 +83,9 @@ function chooseOperator(operatorValue) {
 }
 
 function calculate() {
-  if (previousNumber === '') {
+  if (previousNumber === '' || currentNumber === '' || operator === null) {
     alert('Enter all numbers');
-    return false;
+    return;
   }
 
   let result;
@@ -175,7 +179,9 @@ function deleteLastElem() {
     return;
   } else {
     currentNumber = currentNumber.slice(0, -1);
-    if (currentNumber === '') currentNumber = '0';
+    if (currentNumber === '') {
+      currentNumber = currentNumber.slice(0, -1);
+    }
     updateDisplay();
   }
 }
